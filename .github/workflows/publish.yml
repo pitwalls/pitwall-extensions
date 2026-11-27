@@ -1,0 +1,54 @@
+# Builds and signs the index (marketplace.md §7.1) and deploys it to
+# GitHub Pages, on main and once a day, so Pitwall sees a fresh signed
+# index (one older than 14 days is shown as stale: it may be held back).
+# The index key is the only secret. It lives in the "index" environment,
+# which only this workflow on main may use, and only the build job sees
+# it; the deploy job has no secrets. Nothing is pushed to the repository.
+name: publish
+on:
+  push:
+    branches: [main]
+    paths: ["extensions/**", "authors/**", "maintainers.toml", "categories.toml", "blocked.toml"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    environment: index
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: The tool, from Pitwall at a pinned commit
+        run: cargo install --locked --git https://github.com/pitwalls/pitwall --rev 738961bbb2cc1d9e85fdbf52cdfcb9f3d39e90b9 pitwall-index
+      - name: The index built last
+        run: |
+          mkdir -p dist/v1
+          curl -fsSL "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/v1/index.json" -o dist/v1/index.json || rm -f dist/v1/index.json
+      - name: Build and sign
+        env:
+          INDEX_KEY: ${{ secrets.INDEX_KEY }}
+          PITWALL_INDEX_KEY_PASSWORD: ${{ secrets.INDEX_KEY_PASSWORD }}
+        run: |
+          umask 077
+          printf '%s\n' "$INDEX_KEY" > "$RUNNER_TEMP/index.key"
+          pitwall-index build . --key "$RUNNER_TEMP/index.key"
+          rm -f "$RUNNER_TEMP/index.key"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
