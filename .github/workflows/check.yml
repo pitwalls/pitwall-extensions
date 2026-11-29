@@ -4,9 +4,9 @@
 # tile runtime, never run as programs. The result is the job's summary
 # and an artifact the auto-merge workflow reads.
 name: check
-on:
-  pull_request:
-    paths: ["extensions/**", "authors/**", "maintainers.toml", "categories.toml", "blocked.toml"]
+# `check` is required by main's ruleset, including for workflow/docs PRs.
+# A paths filter would leave those PRs blocked with no check to finish.
+on: [pull_request]
 permissions:
   contents: read
 jobs:
