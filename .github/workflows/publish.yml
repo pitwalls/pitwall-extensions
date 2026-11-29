@@ -24,15 +24,16 @@ jobs:
       - name: Check publishing is configured
         env:
           INDEX_KEY: ${{ secrets.INDEX_KEY }}
+          INDEX_KEY_PASSWORD: ${{ secrets.INDEX_KEY_PASSWORD }}
         run: |
-          if [ -z "$INDEX_KEY" ]; then
-            echo '::error::Set INDEX_KEY in the protected index environment before publishing. See README.md: Activate the catalog.'
+          if [ -z "$INDEX_KEY" ] || [ -z "$INDEX_KEY_PASSWORD" ]; then
+            echo '::error::Set INDEX_KEY and INDEX_KEY_PASSWORD in the protected index environment before publishing. See README.md: Activate the catalog.'
             exit 1
           fi
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - name: The tool, from Pitwall at a pinned commit
-        run: cargo install --locked --git https://github.com/pitwalls/pitwall --rev 738961bbb2cc1d9e85fdbf52cdfcb9f3d39e90b9 pitwall-index
+        run: cargo install --locked --git https://github.com/pitwalls/pitwall --rev 8006f85652110e870242ddd1c13e97011c9f91d1 pitwall-index
       - name: The index built last
         run: |
           mkdir -p dist/v1

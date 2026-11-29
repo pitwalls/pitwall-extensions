@@ -13,9 +13,12 @@ version's source, rebuilt it to the same component and signed a review.
 This repository is the catalog infrastructure; it currently has no
 extension listings. Publishing also needs the signing configuration:
 
-1. Provision the current and next index signing keys. Keep the next key
-   offline. Store the current secret key as `INDEX_KEY`, and its password
-   as `INDEX_KEY_PASSWORD`, in the protected `index` environment.
+1. With the matching Pitwall CLI, run
+   `pitwall catalog setup --directory <new-private-directory>` locally.
+   It creates password-encrypted publisher, current/next index and review
+   keys without an external signing tool. Keep the next key offline. Store the current secret key as `INDEX_KEY`, and its password
+   as `INDEX_KEY_PASSWORD`, in the protected `index` environment, restricted
+   to the `main` branch. Upload only the current index private key to CI.
 2. Pin the public index keys in Pitwall's `OFFICIAL_INDEX_KEYS`. Provision
    maintainer review keys separately; keep their private halves outside
    CI and pin their public halves in `OFFICIAL_REVIEW_KEYS` and
@@ -32,11 +35,14 @@ extension listings. Publishing also needs the signing configuration:
 
 Author package signing keys and maintainer review keys are separate from
 the index signing key. Only public keys belong in this repository.
+Pitwall public keys start with `pwp1:`; catalog and package signatures use
+the versioned `.pwsig` envelope with separate signed purposes. Use a matching
+runtime/CLI/index-tool commit; legacy preview signatures must be recreated.
 
 ## Submitting
 
 1. Release your tile on GitHub: the `.pwtile` (`pitwall extension pack`)
-   and its `.minisig` (`pitwall extension sign`) as assets.
+   and its `.pwsig` (`pitwall extension sign`) as assets.
 2. Run `pitwall extension publish <file>.pwtile --repository <url> --author <handle> --github <login> --category <id>`.
    It writes `extensions/<id>.toml` (and `authors/<handle>.toml` the first
    time) and prints a link that opens a pull request here with them.
