@@ -8,6 +8,31 @@ SHA-256 and the author's signature.
 Listing is not endorsement. **Verified** means a maintainer read that
 version's source, rebuilt it to the same component and signed a review.
 
+## Activate the catalog
+
+This repository is the catalog infrastructure; it currently has no
+extension listings. Publishing also needs the signing configuration:
+
+1. Provision the current and next index signing keys. Keep the next key
+   offline. Store the current secret key as `INDEX_KEY`, and its password
+   as `INDEX_KEY_PASSWORD`, in the protected `index` environment.
+2. Pin the public index keys in Pitwall's `OFFICIAL_INDEX_KEYS`. Provision
+   maintainer review keys separately; keep their private halves outside
+   CI and pin their public halves in `OFFICIAL_REVIEW_KEYS` and
+   `maintainers.toml`.
+3. Ensure the workflows' pinned `pitwall-index` commit can load the SDK
+   imports used by the packages being submitted. Package manifests must
+   require a released Pitwall version that supports those imports.
+4. Dispatch `publish` and check the signed files at
+   `https://pitwalls.github.io/pitwall-extensions/v1/`. The workflow
+   deploys `dist/` through Pages; it does not commit generated files.
+5. Verify Browse with the matching Pitwall build before announcing the
+   catalog. Complete the outside security review before opening public
+   submissions beyond the SDK preview.
+
+Author package signing keys and maintainer review keys are separate from
+the index signing key. Only public keys belong in this repository.
+
 ## Submitting
 
 1. Release your tile on GitHub: the `.pwtile` (`pitwall extension pack`)
