@@ -10,8 +10,9 @@ version's source, rebuilt it to the same component and signed a review.
 
 ## Activate the catalog
 
-This repository is the catalog infrastructure; it currently has no
-extension listings. Publishing also needs the signing configuration:
+This repository contains the catalog infrastructure and first-party SDK-preview
+listings for Agention, C4 and Notes. Their signed packages require Pitwall 0.9.0
+or newer. Catalog publication also needs the signing configuration:
 
 1. With the matching Pitwall CLI, run
    `pitwall catalog setup --directory <new-private-directory>` locally.

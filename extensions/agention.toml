@@ -1,0 +1,13 @@
+id = "agention"
+author = "pitwalls"
+repository = "https://github.com/pitwalls/pitwall-agention"
+categories = ["monitoring"]
+license = "Apache-2.0"
+
+[[versions]]
+version = "3.0.0"
+url = "https://github.com/pitwalls/pitwall-agention/releases/download/v3.0.0/agention-3.0.0.pwtile"
+sha256 = "a4802561d855d27ac878da88b8504d7da86477019a58dece6472d4800f3c25ce"
+commit = "f6e522870121aa80600a3b2494e56f3f7aa5f0ec"
+pitwall = ">=0.9.0"
+world = "pitwall:tile@0.1.0"

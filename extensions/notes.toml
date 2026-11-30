@@ -1,0 +1,13 @@
+id = "notes"
+author = "pitwalls"
+repository = "https://github.com/pitwalls/pitwall-notes"
+categories = ["notes"]
+license = "Apache-2.0"
+
+[[versions]]
+version = "0.1.0"
+url = "https://github.com/pitwalls/pitwall-notes/releases/download/v0.1.0/notes-0.1.0.pwtile"
+sha256 = "f151d9172f8fcf8c4d306038a0033cbc03429ab917c9f1cc7cb70b6e68a6c4cf"
+commit = "bc11279b5d5fae3ad7e99d14dfbfccf196fcc148"
+pitwall = ">=0.9.0"
+world = "pitwall:tile@0.1.0"

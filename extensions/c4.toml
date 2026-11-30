@@ -1,0 +1,13 @@
+id = "c4"
+author = "pitwalls"
+repository = "https://github.com/pitwalls/pitwall-c4"
+categories = ["docs"]
+license = "Apache-2.0"
+
+[[versions]]
+version = "0.1.0"
+url = "https://github.com/pitwalls/pitwall-c4/releases/download/v0.1.0/c4-0.1.0.pwtile"
+sha256 = "299b2ecfe9b7308d310f914c520a13fb295624811b63e9d16c661b6d665a3615"
+commit = "401bbb36f23be9ab8c5461cc05bac9327abe8503"
+pitwall = ">=0.9.0"
+world = "pitwall:tile@0.1.0"
