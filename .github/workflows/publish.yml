@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - name: The tool, from Pitwall at a pinned commit
-        run: cargo install --locked --git https://github.com/pitwalls/pitwall --rev 8006f85652110e870242ddd1c13e97011c9f91d1 pitwall-index
+        run: cargo install --locked --git https://github.com/pitwalls/pitwall --rev ecf8de6e229b4cabef2b2a45d86e43eb8c14a35c pitwall-index
       - name: The index built last
         run: |
           mkdir -p dist/v1
