@@ -1,0 +1,13 @@
+id = "terraform-diagrams"
+author = "pitwalls"
+repository = "https://github.com/pitwalls/pitwall-terraform-diagrams"
+categories = ["docs"]
+license = "Apache-2.0"
+
+[[versions]]
+version = "0.1.0"
+url = "https://github.com/pitwalls/pitwall-terraform-diagrams/releases/download/v0.1.0/terraform-diagrams-0.1.0.pwtile"
+sha256 = "f59eb2f825219f6eebc086106934fde5e25f0793926b963e64281cb0414aab53"
+commit = "c2691695968c937d7470606d9d3dca97b08c4ff9"
+pitwall = ">=0.9.0"
+world = "pitwall:tile@0.1.0"
