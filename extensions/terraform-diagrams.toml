@@ -11,3 +11,11 @@ sha256 = "f59eb2f825219f6eebc086106934fde5e25f0793926b963e64281cb0414aab53"
 commit = "c2691695968c937d7470606d9d3dca97b08c4ff9"
 pitwall = ">=0.9.0"
 world = "pitwall:tile@0.1.0"
+
+[[versions]]
+version = "0.2.0"
+url = "https://github.com/pitwalls/pitwall-terraform-diagrams/releases/download/v0.2.0/terraform-diagrams-0.2.0.pwtile"
+sha256 = "f09b85385ce3b29c9f29a4b6d8d7645f32149f728d0488aff51655efae06d3fd"
+commit = "31b6ce2346fc857601f78972511af8e6548f0dbb"
+pitwall = ">=0.9.0"
+world = "pitwall:tile@0.1.0"
