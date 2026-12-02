@@ -8,9 +8,14 @@ on:
   workflow_run:
     workflows: [check]
     types: [completed]
+# Serialize repeated checks of the same head before deciding who merges.
+concurrency:
+  group: catalog-auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 jobs:
   merge:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request'
@@ -27,4 +32,11 @@ jobs:
           grep -qx 'auto-merge=true' result.txt || { echo "a maintainer merges this one"; exit 0; }
           pr=$(sed -n 's/^pr=\([0-9]\+\)$/\1/p' result.txt)
           [ -n "$pr" ] || exit 0
+          state=$(gh pr view "$pr" --repo "$REPO" --json state --jq .state)
+          [ "$state" = OPEN ] || { echo "this pull request is already closed"; exit 0; }
           gh pr merge "$pr" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
+          # A human racing this job already triggers push publishing. Only our
+          # own merge needs an explicit dispatch: GITHUB_TOKEN suppresses push.
+          actor=$(gh api "repos/$REPO/pulls/$pr" --jq .merged_by.login)
+          [ "$actor" = 'github-actions[bot]' ] || { echo "another actor merged; push publishing applies"; exit 0; }
+          gh workflow run publish.yml --repo "$REPO" --ref main
