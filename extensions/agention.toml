@@ -5,6 +5,14 @@ categories = ["monitoring"]
 license = "Apache-2.0"
 
 [[versions]]
+version = "4.1.2"
+url = "https://github.com/pitwalls/pitwall-agention/releases/download/v4.1.2/agention-4.1.2.pwtile"
+sha256 = "49918fbbea14076a2b0bca8873fc373a44d3551b2b216ab5bd90a5a89cdfb2c0"
+commit = "8591f0968815571801d1daa0834d29325c586d22"
+pitwall = ">=0.9.2"
+world = "pitwall:tile@0.1.0"
+
+[[versions]]
 version = "4.1.1"
 url = "https://github.com/pitwalls/pitwall-agention/releases/download/v4.1.1/agention-4.1.1.pwtile"
 sha256 = "bf5da669b2cd2d7aba605870ea02dfae4755055b1e1e67604baa206d1327035a"
