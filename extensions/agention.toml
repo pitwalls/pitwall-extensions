@@ -67,3 +67,11 @@ sha256 = "9b2e5b247ee0e3e3b852cb43963e358048ea305c82e8dfa6391cf179a48518cd"
 commit = "337b73dc6fbc95066f32c1046345fe5cee78d835"
 pitwall = ">=0.9.3"
 world = "pitwall:tile@0.1.0"
+
+[[versions]]
+version = "4.2.4"
+url = "https://github.com/pitwalls/pitwall-agention/releases/download/v4.2.4/agention-4.2.4.pwtile"
+sha256 = "0a4a7695e2b20759efa766a34d9c6764365db7618894b8fb4645f71f22ceb8ff"
+commit = "23f6b4ac1156fe2cbfaeb0e08674e4b2c80d80e1"
+pitwall = ">=0.9.3"
+world = "pitwall:tile@0.1.0"
